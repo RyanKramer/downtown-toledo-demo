@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downtown Toledo Improvement District | Events, Road Closures, District Map &amp; Business Directory (Prototype)</title>
+<meta name="description" content="Interactive WCAG 2.1 AA website prototype for the Downtown Toledo Improvement District (DTID): events and road-closure calendar with alerts, business event portal, district map and property lookup, business directory, and transparency hub.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F2537'/%3E%3Cpath d='M6 22 16 6l10 16z' fill='%23D9822B'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="proto-banner" role="note">
+  <div class="wrap proto-banner-inner">
+    <span class="proto-tag">Prototype</span>
+    <p>Interactive concept prototype prepared by <strong>DynamicDuo LLC</strong> for the Downtown Toledo Improvement District. Not the official DTID website. Calendar dates marked <em>sample</em> are illustrative.</p>
+  </div>
+</div>
+
+<div class="a11y-bar" role="region" aria-label="Accessibility controls">
+  <div class="wrap a11y-inner">
+    <p class="a11y-label"><span class="a11y-badge">WCAG 2.1 AA</span> Accessibility</p>
+    <div class="a11y-controls">
+      <div class="control-group" role="group" aria-label="Text size">
+        <span class="control-label" aria-hidden="true">Text size</span>
+        <button type="button" class="a11y-btn" data-size="100" aria-pressed="true" aria-label="Normal text size">A</button>
+        <button type="button" class="a11y-btn" data-size="115" aria-pressed="false" aria-label="Large text size">A+</button>
+        <button type="button" class="a11y-btn" data-size="130" aria-pressed="false" aria-label="Extra large text size">A++</button>
+      </div>
+      <button type="button" id="toggle-contrast" class="a11y-btn" aria-pressed="false">High contrast</button>
+      <button type="button" id="toggle-motion" class="a11y-btn" aria-pressed="false">Reduce motion</button>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Downtown Toledo Improvement District, home">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <rect x="1" y="1" width="46" height="46" rx="8" fill="#0F2537"/>
+        <path d="M8 34 24 8l16 26z" fill="none" stroke="#F2B04A" stroke-width="3"/>
+        <path d="M16 34 24 20l8 14z" fill="#0D9488"/>
+        <path d="M6 39h36" stroke="#D9822B" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-text"><span class="brand-name">Downtown Toledo</span><span class="brand-sub">Improvement District</span></span>
+    </a>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+      <span class="nav-toggle-bars" aria-hidden="true"></span> Menu
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#calendar">Events &amp; Closures</a></li>
+        <li><a href="#portal">Host an Event</a></li>
+        <li><a href="#district">District Map</a></li>
+        <li><a href="#directory">Directory</a></li>
+        <li><a href="#what-dtid-does">What DTID Does</a></li>
+        <li><a href="#transparency">Transparency</a></li>
+        <li class="nav-res"><a href="#residents">Residents</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-report header-report" href="#report"><span aria-hidden="true">⚑</span> Report an Issue</a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero" id="top" aria-labelledby="hero-heading">
+    <div class="hero-glass" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">The Glass City · On the Maumee River</p>
+        <h1 id="hero-heading">Know what's happening downtown, <span class="hl">before</span> you go.</h1>
+        <p class="lede">Events, road closures, parking and the businesses that make downtown Toledo. One place for residents, businesses, property owners and visitors across the downtown core, riverfront, Warehouse District and Uptown.</p>
+        <form class="hero-search" role="search" id="hero-search">
+          <label for="hero-q">Search downtown</label>
+          <div class="hero-search-row">
+            <input type="search" id="hero-q" name="q" placeholder="Try “Mud Hens”, “road closure”, or “Adams Street”" autocomplete="off">
+            <button type="submit" class="btn btn-amber">Search</button>
+          </div>
+        </form>
+        <ul class="hero-quick" aria-label="Popular pages">
+          <li><a href="#calendar">This week's events</a></li>
+          <li><a href="#alerts">Get closure alerts</a></li>
+          <li><a href="#district">Is my property in the district?</a></li>
+          <li><a href="#directory">Find a place to eat</a></li>
+        </ul>
+      </div>
+      <aside class="hero-panel" aria-labelledby="hero-panel-heading">
+        <h2 id="hero-panel-heading">Coming up downtown</h2>
+        <ol class="hero-upcoming" id="hero-upcoming"></ol>
+        <a class="panel-link" href="#calendar">Open the full calendar <span aria-hidden="true">→</span></a>
+        <div class="closure-strip" id="hero-closure"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- CALENDAR -->
+  <section class="section" id="calendar" aria-labelledby="calendar-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Events &amp; Road Closures</p>
+        <h2 id="calendar-heading">Downtown calendar with maps, area filters and alerts</h2>
+        <p class="section-intro">Filter by type, area and date. Every item appears in both the list and the map, so nothing depends on seeing a pin. Event names are real downtown Toledo events; dates marked <span class="sample-tag">sample</span> are illustrative for this prototype.</p>
+      </div>
+
+      <div class="calendar-layout">
+        <form class="filters card" id="cal-filters" aria-labelledby="filters-heading">
+          <h3 id="filters-heading">Filter the calendar</h3>
+          <fieldset>
+            <legend>Show</legend>
+            <div class="seg" role="group" aria-label="Type of listing">
+              <label class="seg-opt"><input type="radio" name="ctype" value="all" checked> All</label>
+              <label class="seg-opt"><input type="radio" name="ctype" value="event"> Events</label>
+              <label class="seg-opt"><input type="radio" name="ctype" value="closure"> Road closures</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Area</legend>
+            <div class="check-list" id="area-checks">
+              <label><input type="checkbox" name="area" value="Central District"> Central District</label>
+              <label><input type="checkbox" name="area" value="Warehouse District"> Warehouse District</label>
+              <label><input type="checkbox" name="area" value="Riverfront"> Riverfront</label>
+              <label><input type="checkbox" name="area" value="Uptown"> Uptown</label>
+              <label><input type="checkbox" name="area" value="Vistula / Ostrich Towne"> Vistula / Ostrich Towne</label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="date-range">Date range</label>
+            <select id="date-range" name="range">
+              <option value="all">All upcoming</option>
+              <option value="7">Next 7 days</option>
+              <option value="30">Next 30 days</option>
+              <option value="weekend">This weekend</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cal-q">Keyword</label>
+            <input type="search" id="cal-q" name="q" placeholder="e.g., Hens, Summit St">
+          </div>
+          <button type="button" class="btn btn-outline btn-block" id="cal-reset">Reset filters</button>
+        </form>
+
+        <div class="calendar-results">
+          <div class="results-bar">
+            <p id="cal-count" class="result-count" role="status" aria-live="polite"></p>
+            <div class="view-toggle" role="group" aria-label="Calendar view">
+              <button type="button" class="view-btn" data-view="list" aria-pressed="true">List view</button>
+              <button type="button" class="view-btn" data-view="map" aria-pressed="false">Map view</button>
+            </div>
+          </div>
+          <div id="cal-list-view">
+            <ol class="event-list" id="event-list"></ol>
+          </div>
+          <div id="cal-map-view" hidden>
+            <div class="map-frame">
+              <svg id="cal-map" class="district-svg" viewBox="0 0 800 560" role="group" aria-labelledby="cal-map-title cal-map-desc">
+                <title id="cal-map-title">Map of downtown Toledo events and road closures</title>
+                <desc id="cal-map-desc">Schematic map. Each numbered pin matches an item in the list below the map.</desc>
+              </svg>
+            </div>
+            <p class="map-note">Schematic map for illustration, not to scale. Pins are also listed below and can be reached with the Tab key.</p>
+            <ol class="event-list compact" id="map-list" aria-label="Items shown on the map"></ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALERTS -->
+      <div class="alerts card" id="alerts" aria-labelledby="alerts-heading">
+        <div class="alerts-copy">
+          <p class="eyebrow">Email &amp; Text Alerts</p>
+          <h3 id="alerts-heading">Get road-closure and event alerts for your area</h3>
+          <p>Choose the areas and topics you care about. Alerts can go to email, text message, or both. Preview a sample alert before you sign up.</p>
+          <form id="alert-form" novalidate>
+            <div id="alert-errors" class="error-summary" role="alert" tabindex="-1" hidden></div>
+            <div id="alert-success" class="success-banner" role="status" tabindex="-1" hidden></div>
+            <fieldset>
+              <legend>Send alerts by</legend>
+              <div class="check-list inline">
+                <label><input type="checkbox" id="al-email-on" name="channel" value="email" checked> Email</label>
+                <label><input type="checkbox" id="al-sms-on" name="channel" value="sms"> Text message (SMS)</label>
+              </div>
+            </fieldset>
+            <div class="form-grid">
+              <div class="field">
+                <label for="al-email">Email address</label>
+                <input type="email" id="al-email" autocomplete="email" aria-describedby="al-email-err">
+                <span class="field-error" id="al-email-err"></span>
+              </div>
+              <div class="field">
+                <label for="al-phone">Mobile phone <span class="hint">(for text alerts)</span></label>
+                <input type="tel" id="al-phone" autocomplete="tel" inputmode="tel" aria-describedby="al-phone-hint al-phone-err">
+                <span class="hint" id="al-phone-hint">US mobile number, e.g., (419) 555-0142</span>
+                <span class="field-error" id="al-phone-err"></span>
+              </div>
+            </div>
+            <fieldset>
+              <legend>Areas</legend>
+              <div class="check-list inline" id="al-areas">
+                <label><input type="checkbox" name="alarea" value="Central District" checked> Central District</label>
+                <label><input type="checkbox" name="alarea" value="Warehouse District" checked> Warehouse District</label>
+                <label><input type="checkbox" name="alarea" value="Riverfront"> Riverfront</label>
+                <label><input type="checkbox" name="alarea" value="Uptown"> Uptown</label>
+                <label><input type="checkbox" name="alarea" value="Vistula / Ostrich Towne"> Vistula / Ostrich Towne</label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Topics</legend>
+              <div class="check-list inline">
+                <label><input type="checkbox" name="topic" value="closures" checked> Road closures</label>
+                <label><input type="checkbox" name="topic" value="events" checked> Events</label>
+                <label><input type="checkbox" name="topic" value="weekly"> Weekly downtown digest</label>
+              </div>
+            </fieldset>
+            <p class="fine-print">Text alerts: message and data rates may apply. Reply STOP to cancel. Prototype only: nothing is sent or stored.</p>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Sign up for alerts</button>
+              <button type="button" class="btn btn-outline" id="alert-preview-btn">Preview a sample alert</button>
+            </div>
+          </form>
+        </div>
+        <div class="alerts-preview" aria-labelledby="preview-heading">
+          <h4 id="preview-heading">Alert preview</h4>
+          <div class="phone" aria-hidden="false">
+            <div class="phone-screen">
+              <p class="phone-from">DTID Alerts · now</p>
+              <p class="phone-msg" id="sms-preview">Road closure: Summit St closed between Jefferson Ave and Monroe St, Sat Jan 9, 6 AM–2 PM, for a Warehouse District event. Details: downtowntoledo.org/closures</p>
+            </div>
+          </div>
+          <div class="email-preview">
+            <p class="email-subject"><strong>Subject:</strong> <span id="email-subject">Downtown Toledo road closures this week</span></p>
+            <p id="email-body">Two closures are scheduled in the Warehouse District this weekend. See detours, parking and event times on the downtown calendar.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUSINESS EVENT PORTAL -->
+  <section class="section section-navy" id="portal" aria-labelledby="portal-heading">
+    <div class="wrap">
+      <div class="section-head light">
+        <p class="eyebrow">Business Event Portal</p>
+        <h2 id="portal-heading">Host an event downtown</h2>
+        <p class="section-intro">A clear hosting process, one accessible submission form, and a toolkit for downtown businesses and organizers.</p>
+      </div>
+      <ol class="steps">
+        <li><span class="step-num" aria-hidden="true">1</span><h3>Plan</h3><p>Review the event toolkit: timing, accessibility, promotion and downtown contacts.</p></li>
+        <li><span class="step-num" aria-hidden="true">2</span><h3>Submit</h3><p>Send your event details with the form below. If streets or sidewalks are affected, note it so closures can be coordinated.</p></li>
+        <li><span class="step-num" aria-hidden="true">3</span><h3>Review</h3><p>DTID staff review the submission and follow up with questions or next steps.</p></li>
+        <li><span class="step-num" aria-hidden="true">4</span><h3>Publish</h3><p>Approved events appear on the calendar, map and alerts for subscribers in that area.</p></li>
+      </ol>
+
+      <div class="portal-grid">
+        <form class="card portal-form" id="event-form" novalidate aria-labelledby="event-form-heading">
+          <h3 id="event-form-heading">Event submission form</h3>
+          <p class="form-required-note"><span class="req" aria-hidden="true">*</span> Required field. Prototype: submissions are not sent.</p>
+          <div id="event-errors" class="error-summary" role="alert" tabindex="-1" hidden></div>
+          <div id="event-success" class="success-banner" role="status" tabindex="-1" hidden></div>
+
+          <div class="form-grid">
+            <div class="field span-2">
+              <label for="ev-title">Event name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="ev-title" required aria-describedby="ev-title-err" data-preview="title">
+              <span class="field-error" id="ev-title-err"></span>
+            </div>
+            <div class="field">
+              <label for="ev-org">Business or organization <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="ev-org" required autocomplete="organization" aria-describedby="ev-org-err" data-preview="org">
+              <span class="field-error" id="ev-org-err"></span>
+            </div>
+            <div class="field">
+              <label for="ev-email">Contact email <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="ev-email" required autocomplete="email" aria-describedby="ev-email-err">
+              <span class="field-error" id="ev-email-err"></span>
+            </div>
+            <div class="field">
+              <label for="ev-date">Event date <span class="req" aria-hidden="true">*</span></label>
+              <input type="date" id="ev-date" required aria-describedby="ev-date-err" data-preview="date">
+              <span class="field-error" id="ev-date-err"></span>
+            </div>
+            <div class="field">
+              <label for="ev-time">Start time <span class="req" aria-hidden="true">*</span></label>
+              <input type="time" id="ev-time" required aria-describedby="ev-time-err" data-preview="time">
+              <span class="field-error" id="ev-time-err"></span>
+            </div>
+            <div class="field">
+              <label for="ev-area">Area <span class="req" aria-hidden="true">*</span></label>
+              <select id="ev-area" required aria-describedby="ev-area-err" data-preview="area">
+                <option value="">Choose an area</option>
+                <option>Central District</option>
+                <option>Warehouse District</option>
+                <option>Riverfront</option>
+                <option>Uptown</option>
+                <option>Vistula / Ostrich Towne</option>
+              </select>
+              <span class="field-error" id="ev-area-err"></span>
+            </div>
+            <div class="field">
+              <label for="ev-venue">Venue or address <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="ev-venue" required aria-describedby="ev-venue-err" data-preview="venue">
+              <span class="field-error" id="ev-venue-err"></span>
+            </div>
+            <div class="field span-2">
+              <label for="ev-desc">Short description <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="ev-desc" rows="3" required maxlength="280" aria-describedby="ev-desc-hint ev-desc-err" data-preview="desc"></textarea>
+              <span class="hint" id="ev-desc-hint">Up to 280 characters. This appears on the calendar listing.</span>
+              <span class="field-error" id="ev-desc-err"></span>
+            </div>
+          </div>
+          <fieldset>
+            <legend>Will this event affect streets, sidewalks or parking?</legend>
+            <div class="check-list inline">
+              <label><input type="radio" name="closure" value="no" checked> No</label>
+              <label><input type="radio" name="closure" value="yes"> Yes, a closure or detour is expected</label>
+              <label><input type="radio" name="closure" value="unsure"> Not sure</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Accessibility <span class="hint">(optional)</span></legend>
+            <div class="check-list inline">
+              <label><input type="checkbox" name="access" value="Step-free entrance"> Step-free entrance</label>
+              <label><input type="checkbox" name="access" value="Accessible restrooms"> Accessible restrooms</label>
+              <label><input type="checkbox" name="access" value="ASL interpretation"> ASL interpretation</label>
+            </div>
+          </fieldset>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-amber">Submit event for review</button>
+            <button type="reset" class="btn btn-outline">Clear form</button>
+          </div>
+        </form>
+
+        <div class="portal-side">
+          <div class="card preview-card" aria-labelledby="live-preview-heading">
+            <h3 id="live-preview-heading">Live calendar preview</h3>
+            <p class="hint">How your event will look on the downtown calendar.</p>
+            <article class="event-card preview-event" aria-live="polite">
+              <div class="date-badge"><span class="db-mon" id="pv-mon">MON</span><span class="db-day" id="pv-day">--</span></div>
+              <div class="event-body">
+                <p class="event-meta"><span class="pill pill-event">Event</span> <span id="pv-area">Area</span> <span id="pv-closure" class="pill pill-closure" hidden>Road closure</span></p>
+                <h4 id="pv-title">Your event name</h4>
+                <p class="event-where" id="pv-where">Venue or address · Start time</p>
+                <p id="pv-desc" class="event-desc">Your short description will appear here as you type.</p>
+                <p class="event-org">Hosted by <span id="pv-org">your business</span></p>
+              </div>
+            </article>
+          </div>
+          <div class="card toolkit" aria-labelledby="toolkit-heading">
+            <h3 id="toolkit-heading">Event toolkit</h3>
+            <ul class="doc-list">
+              <li><button type="button" class="doc-btn" data-doc="checklist">Event planning checklist <span class="doc-type">HTML</span></button></li>
+              <li><button type="button" class="doc-btn" data-doc="promo">Promotion &amp; listing guide <span class="doc-type">HTML</span></button></li>
+              <li><button type="button" class="doc-btn" data-doc="access">Accessible events guide <span class="doc-type">HTML</span></button></li>
+              <li><a class="doc-btn" href="https://downtowntoledo.org/plan-your-event" target="_blank" rel="noopener">Downtown event venues <span class="sr-only">(opens downtowntoledo.org in a new tab)</span><span class="doc-type">Link</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISTRICT MAP & PROPERTY LOOKUP -->
+  <section class="section" id="district" aria-labelledby="district-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What DTID Does</p>
+        <h2 id="district-heading">District map &amp; property lookup</h2>
+        <p class="section-intro">Search an address or place to see its downtown area and the DTID services available there. DTID serves the downtown core, riverfront, Warehouse District and Uptown. The map is schematic; official Special Improvement District boundaries would be loaded from DTID's GIS or county parcel data.</p>
+      </div>
+      <div class="district-layout">
+        <div class="district-side">
+          <form class="card lookup" id="lookup-form" role="search" aria-labelledby="lookup-heading">
+            <h3 id="lookup-heading">Property lookup</h3>
+            <label for="lookup-q">Street address, business or place</label>
+            <div class="hero-search-row">
+              <input type="search" id="lookup-q" list="lookup-options" placeholder="e.g., 619 Monroe or Fifth Third Field" autocomplete="off" aria-describedby="lookup-hint">
+              <button type="submit" class="btn btn-primary">Look up</button>
+            </div>
+            <p class="hint" id="lookup-hint">Try a sample: 300 Madison, Levis Square, Adams Street, or Front Street.</p>
+            <datalist id="lookup-options"></datalist>
+          </form>
+          <div id="lookup-result" class="card lookup-result" role="region" aria-live="polite" aria-labelledby="lookup-result-heading">
+            <h3 id="lookup-result-heading">Lookup result</h3>
+            <p>Enter an address to see the area, services and Clean &amp; Safe coverage.</p>
+          </div>
+          <div class="card legend-card">
+            <h3>Map areas</h3>
+            <ul class="legend" id="district-legend"></ul>
+          </div>
+        </div>
+        <div class="map-frame district-map-frame">
+          <svg id="district-map" class="district-svg" viewBox="0 0 800 560" role="group" aria-labelledby="district-map-title district-map-desc">
+            <title id="district-map-title">Schematic map of downtown Toledo areas</title>
+            <desc id="district-map-desc">Shows Uptown, Central District, Warehouse District, Riverfront and Vistula / Ostrich Towne, with the Maumee River along the east side. Select an area to see its details.</desc>
+          </svg>
+          <p class="map-note">Schematic illustration, not a survey. Areas are selectable by mouse, touch or keyboard.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT DTID DOES -->
+  <section class="section section-tint" id="what-dtid-does" aria-labelledby="what-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Services &amp; Assessment</p>
+        <h2 id="what-heading">What DTID does, and what the assessment pays for</h2>
+        <p class="section-intro">DTID is a Special Improvement District funded by an assessment on downtown property owners of about $1.17 million a year. It became independent in June 2026, and property owners vote on renewal in 2030.</p>
+      </div>
+      <div class="cards-3">
+        <article class="card service-card"><div class="svc-icon" aria-hidden="true">✦</div><h3>Clean</h3><p>Downtown Ambassadors plant and maintain seasonal flowers, water planters, remove litter, address graffiti, and clean sidewalks and public spaces.</p></article>
+        <article class="card service-card"><div class="svc-icon" aria-hidden="true">◈</div><h3>Safe &amp; hospitable</h3><p>Uniformed Ambassadors work year-round and can help with directions and recommendations, safety escorts, reports of trash and graffiti, mental wellness response, and suspicious activity.</p><p><a href="#report">Report an issue</a></p></article>
+        <article class="card service-card"><div class="svc-icon" aria-hidden="true">◉</div><h3>Events &amp; marketing</h3><p>DTID supports events and markets the downtown core, riverfront, Warehouse District and Uptown, including signature events like Party in the Park and Lunch at Levis.</p></article>
+      </div>
+
+      <div class="card compare" aria-labelledby="compare-heading">
+        <h3 id="compare-heading">DTID services compared with City of Toledo services</h3>
+        <p class="hint">Illustrative layout. Final wording and responsibilities would be confirmed with DTID and the City.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Comparison table, scroll horizontally on small screens">
+          <table>
+            <caption class="sr-only">Services provided by DTID and by the City of Toledo</caption>
+            <thead><tr><th scope="col">Need</th><th scope="col">DTID</th><th scope="col">City of Toledo</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Sidewalk and public-space cleaning downtown</th><td>Ambassador cleaning, litter and graffiti removal</td><td>City services outside DTID's supplemental scope</td></tr>
+              <tr><th scope="row">Directions, escorts, hospitality</th><td>Downtown Ambassadors</td><td>—</td></tr>
+              <tr><th scope="row">Potholes, blight, city service requests</th><td>Routes reports to the right team</td><td>Engage Toledo</td></tr>
+              <tr><th scope="row">Downtown events and activation</th><td>Supports and promotes events</td><td>Permits and street closures (City processes)</td></tr>
+              <tr><th scope="row">Street lighting, policing, road repair</th><td>—</td><td>City of Toledo</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIRECTORY -->
+  <section class="section" id="directory" aria-labelledby="dir-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Business Directory &amp; Online Hub</p>
+        <h2 id="dir-heading">Find downtown businesses</h2>
+        <p class="section-intro">Search by name or street, and filter by category and area. Listings are drawn from the current downtowntoledo.org directory.</p>
+      </div>
+      <form class="dir-controls card" id="dir-form" role="search">
+        <div class="field grow">
+          <label for="dir-q">Search businesses</label>
+          <input type="search" id="dir-q" placeholder="Name, street or keyword" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="dir-area">Area</label>
+          <select id="dir-area">
+            <option value="all">All areas</option>
+            <option>Central District</option>
+            <option>Warehouse District</option>
+            <option>Riverfront</option>
+            <option>Uptown</option>
+            <option>Vistula / Ostrich Towne</option>
+          </select>
+        </div>
+        <fieldset class="dir-cats">
+          <legend>Category</legend>
+          <div class="pill-group" id="dir-cat-group"></div>
+        </fieldset>
+      </form>
+      <p id="dir-count" class="result-count" role="status" aria-live="polite"></p>
+      <ul class="dir-grid" id="dir-grid"></ul>
+    </div>
+  </section>
+
+  <!-- TRANSPARENCY -->
+  <section class="section section-tint" id="transparency" aria-labelledby="trans-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Results &amp; Transparency</p>
+        <h2 id="trans-heading">Reports, budgets, board minutes and downtown data</h2>
+        <p class="section-intro">Documents are published as accessible HTML pages first, with tagged PDFs alongside. Board meetings are held monthly on the second Monday, 3:30–5:00 p.m., at 300 Madison Avenue, floor 8.</p>
+      </div>
+      <div class="trans-tabs">
+        <div class="tablist" role="tablist" aria-label="Transparency documents">
+          <button type="button" role="tab" id="tab-reports" aria-selected="true" aria-controls="panel-reports" class="tab-btn">Reports</button>
+          <button type="button" role="tab" id="tab-minutes" aria-selected="false" aria-controls="panel-minutes" class="tab-btn" tabindex="-1">Board minutes</button>
+          <button type="button" role="tab" id="tab-budget" aria-selected="false" aria-controls="panel-budget" class="tab-btn" tabindex="-1">Budgets &amp; assessment</button>
+          <button type="button" role="tab" id="tab-data" aria-selected="false" aria-controls="panel-data" class="tab-btn" tabindex="-1">Downtown data</button>
+          <button type="button" role="tab" id="tab-board" aria-selected="false" aria-controls="panel-board" class="tab-btn" tabindex="-1">Board &amp; staff</button>
+        </div>
+        <div id="panel-reports" role="tabpanel" aria-labelledby="tab-reports" class="tab-panel card">
+          <h3>Quarterly and annual reports</h3>
+          <ul class="doc-list">
+            <li><button type="button" class="doc-btn" data-doc="annual">DTID Annual Report (sample layout) <span class="doc-type">HTML + PDF</span></button></li>
+            <li><button type="button" class="doc-btn" data-doc="quarterly">Quarterly Results Report (sample layout) <span class="doc-type">HTML + PDF</span></button></li>
+            <li><button type="button" class="doc-btn" data-doc="plan">2027 Strategic Plan summary <span class="doc-type">HTML + PDF</span></button></li>
+          </ul>
+        </div>
+        <div id="panel-minutes" role="tabpanel" aria-labelledby="tab-minutes" class="tab-panel card" hidden>
+          <h3>2026 Board meeting minutes</h3>
+          <p class="hint">Links open the official minutes PDFs currently published on downtowntoledo.org.</p>
+          <ul class="doc-list cols">
+            <li><a class="doc-btn" href="https://downtowntoledo.org/s/DTID-Board-Meeting-Minutes-11226.pdf">January 2026 minutes <span class="doc-type">PDF</span></a></li>
+            <li><a class="doc-btn" href="https://downtowntoledo.org/s/DTID-Board-Meeting-Minutes-2926.pdf">February 2026 minutes <span class="doc-type">PDF</span></a></li>
+            <li><a class="doc-btn" href="https://downtowntoledo.org/s/DTID-Board-Meeting-Minutes-3926.pdf">March 2026 minutes <span class="doc-type">PDF</span></a></li>
+            <li><a class="doc-btn" href="https://downtowntoledo.org/s/DTID-Board-Meeting-Minutes-41326.pdf">April 2026 minutes <span class="doc-type">PDF</span></a></li>
+            <li><a class="doc-btn" href="https://downtowntoledo.org/s/DTID-Board-Meeting-Minutes-51126.pdf">May 2026 minutes <span class="doc-type">PDF</span></a></li>
+            <li><a class="doc-btn" href="https://downtowntoledo.org/s/2-DTID-Board-Meeting-Minutes-6826.pdf">June 2026 minutes <span class="doc-type">PDF</span></a></li>
+            <li><a class="doc-btn" href="https://downtowntoledo.org/s/2-DTID-Board-Meeting-Minutes-71326.pdf">July 2026 minutes <span class="doc-type">PDF</span></a></li>
+            <li><a class="doc-btn" href="https://downtowntoledo.org/s/2-DTID-Board-Meeting-Minutes-91426.pdf">September 2026 minutes <span class="doc-type">PDF</span></a></li>
+          </ul>
+        </div>
+        <div id="panel-budget" role="tabpanel" aria-labelledby="tab-budget" class="tab-panel card" hidden>
+          <h3>Budgets &amp; assessment</h3>
+          <dl class="kv">
+            <div><dt>Funding source</dt><dd>Assessment on downtown property owners</dd></div>
+            <div><dt>Annual assessment</dt><dd>About $1.17 million a year</dd></div>
+            <div><dt>Renewal</dt><dd>Property owners vote on renewal in 2030</dd></div>
+          </dl>
+          <ul class="doc-list">
+            <li><button type="button" class="doc-btn" data-doc="budget">Annual budget (sample layout) <span class="doc-type">HTML + PDF</span></button></li>
+            <li><button type="button" class="doc-btn" data-doc="assessment">How the assessment works <span class="doc-type">HTML</span></button></li>
+          </ul>
+        </div>
+        <div id="panel-data" role="tabpanel" aria-labelledby="tab-data" class="tab-panel card" hidden>
+          <h3>Downtown data</h3>
+          <p class="hint">From DTID's fall 2026 strategic plan engagement, as stated in the website RFP.</p>
+          <div class="stat-grid">
+            <div class="stat"><span class="stat-num">38%</span><span class="stat-label">of businesses and residents were not familiar with DTID's work</span></div>
+            <div class="stat"><span class="stat-num">76%</span><span class="stat-label">get downtown information from social and digital media</span></div>
+            <div class="stat"><span class="stat-num">#1</span><span class="stat-label">complaint: event and road closure communication</span></div>
+          </div>
+        </div>
+        <div id="panel-board" role="tabpanel" aria-labelledby="tab-board" class="tab-panel card" hidden>
+          <h3>Board officers &amp; staff</h3>
+          <div class="cards-2">
+            <ul class="plain-list">
+              <li><strong>Matt Rubin</strong>, Chairman (President &amp; CEO, Crane Development)</li>
+              <li><strong>Jake Linke</strong>, Vice Chairman (Construction Project Manager, RKP Group)</li>
+              <li><strong>Bruce Rumpf</strong>, Treasurer (President &amp; CEO, Job1USA)</li>
+              <li><strong>Yvette Mayzes</strong>, Secretary (Senior Property Manager, Reichle Klein Group)</li>
+            </ul>
+            <ul class="plain-list">
+              <li><strong>Karen Poore</strong>, Executive Director</li>
+              <li><strong>Betsy Ujvagi</strong>, Office &amp; DORA Administrator</li>
+              <li><strong>Cheryl Hardy</strong>, Marketing and Activation</li>
+            </ul>
+          </div>
+          <p><a href="https://downtowntoledo.org/about/board-members">Full board listing on downtowntoledo.org</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESIDENTS + NEWSLETTER -->
+  <section class="section" id="residents" aria-labelledby="res-heading">
+    <div class="wrap res-grid">
+      <div>
+        <p class="eyebrow">Resident Section</p>
+        <h2 id="res-heading">Living downtown</h2>
+        <p>Downtown living puts the riverfront, Warehouse District, Uptown and Central District within walking distance. Find resident resources, parking and transportation, and ways to reach the Ambassadors.</p>
+        <ul class="link-cards">
+          <li><a href="#alerts"><strong>Closure &amp; event alerts</strong><span>Email or text for your area</span></a></li>
+          <li><a href="https://downtowntoledo.org/explore/parking"><strong>Parking &amp; transportation</strong><span>Street meters, kiosks and ParkSmart</span></a></li>
+          <li><a href="https://downtowntoledo.org/explore/live"><strong>Apartments &amp; lofts</strong><span>Downtown residential listings</span></a></li>
+          <li><a href="#report"><strong>Report an issue</strong><span>Ambassadors or Engage Toledo</span></a></li>
+        </ul>
+      </div>
+      <form class="card newsletter" id="newsletter-form" novalidate aria-labelledby="news-heading">
+        <h3 id="news-heading">Newsletter sign-up</h3>
+        <p>Monthly downtown news, new businesses and upcoming events.</p>
+        <div id="news-errors" class="error-summary" role="alert" tabindex="-1" hidden></div>
+        <div id="news-success" class="success-banner" role="status" tabindex="-1" hidden></div>
+        <div class="field">
+          <label for="nl-email">Email address <span class="req" aria-hidden="true">*</span></label>
+          <input type="email" id="nl-email" autocomplete="email" required aria-describedby="nl-email-err">
+          <span class="field-error" id="nl-email-err"></span>
+        </div>
+        <fieldset>
+          <legend>I'm a…</legend>
+          <div class="check-list inline">
+            <label><input type="checkbox" name="aud" value="resident"> Resident</label>
+            <label><input type="checkbox" name="aud" value="business"> Business</label>
+            <label><input type="checkbox" name="aud" value="visitor"> Visitor</label>
+          </div>
+        </fieldset>
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- REPORT -->
+  <section class="section section-amber" id="report" aria-labelledby="report-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Report an Issue</p>
+        <h2 id="report-heading">See something downtown? Tell the right team.</h2>
+      </div>
+      <div class="cards-3">
+        <article class="card"><h3>Downtown Ambassadors</h3><p>Trash and graffiti, litter, sidewalk and public-space cleaning, directions, and safety escorts.</p><p><a class="btn btn-primary" href="tel:4192495494">Call (419) 249-5494</a></p><p><a href="mailto:info@downtowntoledo.org?subject=Ambassador%20Assistance">Email Ambassador Assistance</a></p></article>
+        <article class="card"><h3>Engage Toledo (City of Toledo)</h3><p>Potholes, service requests, code violations, damaged street signs and other City services.</p><p><a class="btn btn-outline" href="https://toledo.oh.gov/engage-toledo">Open Engage Toledo <span class="sr-only">(City of Toledo website)</span></a></p></article>
+        <article class="card"><h3>Emergency</h3><p>For emergencies, call 911.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CMS -->
+  <section class="section" id="cms" aria-labelledby="cms-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">For DTID Staff</p>
+        <h2 id="cms-heading">Staff editor with built-in accessibility checks</h2>
+        <p class="section-intro">Staff publish events, closures, directory listings and documents from an easy CMS. Before publishing, the editor checks common WCAG 2.1 AA problems. Try it: clear the alt text or type “click here”.</p>
+      </div>
+      <div class="cms-grid">
+        <form class="card" id="cms-form" onsubmit="return false" aria-labelledby="cms-form-heading">
+          <h3 id="cms-form-heading">Edit: event listing</h3>
+          <div class="field"><label for="cms-title">Page title</label><input type="text" id="cms-title" value="Party in the Park at Levis Square"></div>
+          <div class="field"><label for="cms-body">Heading</label><input type="text" id="cms-body" value="Friday evenings in the park"></div>
+          <div class="field"><label for="cms-alt">Image alt text</label><input type="text" id="cms-alt" value="Crowd listening to a band on the Levis Square stage"></div>
+          <div class="field"><label for="cms-link">Link text</label><input type="text" id="cms-link" value="See the Party in the Park schedule"></div>
+          <div class="field"><label for="cms-color">Text color on white</label>
+            <select id="cms-color"><option value="navy">Navy (brand)</option><option value="amber">Glass amber (brand accent)</option><option value="gray">Light gray</option></select>
+          </div>
+        </form>
+        <div class="card cms-results" aria-labelledby="cms-results-heading">
+          <h3 id="cms-results-heading">Pre-publish checks</h3>
+          <ul id="cms-list" class="cms-list" aria-live="polite"></ul>
+          <p id="cms-status" class="cms-status" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-brand">Downtown Toledo Improvement District</p>
+      <address>300 Madison Ave. #0110<br>Toledo, OH 43604<br><a href="tel:4192495494">(419) 249-5494</a></address>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#calendar">Events &amp; Closures</a></li>
+        <li><a href="#portal">Host an Event</a></li>
+        <li><a href="#district">District Map</a></li>
+        <li><a href="#directory">Directory</a></li>
+        <li><a href="#transparency">Transparency</a></li>
+        <li><a href="#report">Report an Issue</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p><a href="#cms">Accessibility</a> · Built to WCAG 2.1 AA without overlays</p>
+      <p class="fine-print">Concept prototype by DynamicDuo LLC for DTID's Website Services RFP. Content drawn from public downtowntoledo.org pages; sample calendar dates are illustrative.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-body">
+    <div class="modal-head">
+      <h2 id="modal-title">Details</h2>
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close dialog">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<div id="live-region" class="sr-only" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
