@@ -363,3 +363,38 @@ tbody th{background:var(--alabaster);font-weight:700}
 
 .primary-nav .nav-res{display:none}
 @media (max-width:1240px){.primary-nav .nav-res{display:list-item}}
+
+/* Mobile polish: compact top bars, single-row header, no overflow */
+.nav-report-mobile{display:none}
+@media (max-width:1240px){
+  .header-inner{flex-wrap:nowrap;gap:.75rem}
+  .brand{flex:0 1 auto;min-width:0}
+  .nav-toggle{flex:none}
+  .header-report{display:none}
+  .nav-report-mobile{display:list-item}
+  .nav-report-mobile a{color:var(--amber-text)}
+}
+@media (max-width:760px){
+  .proto-banner{font-size:.8rem;line-height:1.35}
+  .proto-banner-inner{display:block;padding:.35rem 0}
+  .proto-banner p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .proto-tag{display:inline-block;margin-right:.4rem;vertical-align:baseline}
+  .a11y-inner{flex-wrap:nowrap;justify-content:flex-start;gap:.35rem;padding:.3rem 0}
+  .a11y-label{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+  .a11y-controls{flex-wrap:nowrap;gap:.3rem}
+  .control-group{gap:.25rem}
+  .control-label{font-size:.78rem;margin-right:.1rem;white-space:nowrap}
+  .a11y-btn{min-height:32px;min-width:32px;padding:.15rem .45rem;font-size:.8rem;white-space:nowrap}
+  .alerts{grid-template-columns:minmax(0,1fr)}
+  .alerts,.alerts-copy,.alerts form,.alerts fieldset{min-width:0;max-width:100%}
+  .alerts fieldset{min-inline-size:0}
+}
+@media (max-width:380px){
+  .brand-name{font-size:1rem}
+  .brand-sub{font-size:.7rem;letter-spacing:.1em}
+  .brand-mark{width:38px;height:38px}
+}
+@media (max-width:359px){
+  .a11y-inner,.a11y-controls{flex-wrap:wrap}
+  .a11y-controls{row-gap:.3rem}
+}
